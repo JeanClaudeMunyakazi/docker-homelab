@@ -1,0 +1,42 @@
+version: "3.8"
+
+services:
+  wikijs-db:
+    image: postgres:15
+    container_name: wikijs-db
+    restart: unless-stopped
+    volumes:
+      - wikijs_db:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: wikijs
+      POSTGRES_USER: wikijs
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    networks:
+      - wikijs_internal
+
+  wikijs:
+    image: ghcr.io/requarks/wiki:2
+    container_name: wikijs
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DB_TYPE: postgres
+      DB_HOST: wikijs-db
+      DB_PORT: 5432
+      DB_NAME: wikijs
+      DB_USER: wikijs
+      DB_PASS: ${POSTGRES_PASSWORD}
+    depends_on:
+      - wikijs-db
+    networks:
+      - wikijs_internal
+      - npm_default
+
+volumes:
+  wikijs_db:
+
+networks:
+  wikijs_internal:
+  npm_default:
+    external: true
