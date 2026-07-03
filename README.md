@@ -1,6 +1,6 @@
 # docker-homelab
 
-Docker Compose stacks for VM 102 — Proxmox homelab running on Ubuntu Server 24.04 behind a Cloudflare Tunnel with no port forwarding.
+Docker Compose stacks for VM 102 - Proxmox homelab running on Ubuntu Server 24.04 behind a Cloudflare Tunnel with no port forwarding.
 
 ## Stacks
 
@@ -18,7 +18,7 @@ Docker Compose stacks for VM 102 — Proxmox homelab running on Ubuntu Server 24
 
 ## Security
 
-- Never commit `.env` — already in `.gitignore`
+- Never commit `.env` - already in `.gitignore`
 - Database containers have no published ports
 - External access via Cloudflare Tunnel only
 
